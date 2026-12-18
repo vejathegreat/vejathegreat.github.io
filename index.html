@@ -76,6 +76,22 @@
   .job .org { color: var(--muted); font-size: 15px; margin: 2px 0 10px; }
   .job ul { margin: 0; padding-left: 18px; color: var(--muted); }
   .job li { margin: 4px 0; }
+  .more { border-top: 1px dashed var(--line); }
+  .more summary {
+    list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; margin: 20px 0 4px;
+    padding: 9px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface);
+    font-size: 14px; font-weight: 600; color: var(--text); transition: border-color .15s;
+  }
+  .more summary::-webkit-details-marker { display: none; }
+  .more summary:hover { border-color: var(--faint); }
+  .more summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .more summary::after { content: "↓"; color: var(--accent); transition: transform .2s; }
+  .more[open] summary::after { transform: rotate(180deg); }
+  .more .count { font-family: var(--mono); font-weight: 400; font-size: 12px; color: var(--faint); }
+  .more .label-open, .more[open] .label-closed, .more[open] .count { display: none; }
+  .more[open] .label-open { display: inline; }
+  .more[open] .xp { animation: reveal .25s ease-out; }
+  @keyframes reveal { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
   .skills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 36px; }
   .chip { font-family: var(--mono); font-size: 12.5px; padding: 5px 10px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); color: var(--muted); }
 
@@ -235,6 +251,68 @@
         </div>
       </article>
     </div>
+    <details class="more">
+      <summary><span class="label-closed">See my full career</span><span class="label-open">Show less</span> <span class="count">5 earlier roles</span></summary>
+      <div class="xp">
+        <article class="job">
+          <div class="when">Aug 2021 – Feb 2022</div>
+          <div>
+            <h3>Software Engineer</h3>
+            <p class="org">takealot.com · Remote, Cape Town</p>
+            <ul>
+              <li>Maintained and improved the logistics apps behind South Africa's largest online store.</li>
+              <li>Led the move of core modules from Java to Kotlin, which cut crashes and technical debt.</li>
+              <li>Watched production stability in Firebase Crashlytics and took part in the mobile on-call rotation.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="job">
+          <div class="when">Sep 2020 – Jul 2021</div>
+          <div>
+            <h3>Software Engineer</h3>
+            <p class="org">Simfy Africa · Remote, Cape Town</p>
+            <ul>
+              <li>Built features for the Ayoba and MusicTime apps in Kotlin with MVVM.</li>
+              <li>Owned features from start to finish, working with product and design on what to build and when.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="job">
+          <div class="when">Apr 2021 – Jun 2021</div>
+          <div>
+            <h3>Software Engineer · Freelance</h3>
+            <p class="org">AB InBev · Johannesburg</p>
+            <ul>
+              <li>Made an internal app built on the Salesforce SDK stable again, and kept it running.</li>
+              <li>Shipped secure builds outside the Play Store, and trained and mentored learnership developers.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="job">
+          <div class="when">Jun 2018 – Sep 2020</div>
+          <div>
+            <h3>Software Engineer</h3>
+            <p class="org">Discovery · Sandton</p>
+            <ul>
+              <li>Built customer-facing mobile apps and managed their Play Store releases.</li>
+              <li>Built and maintained Java and Spring Boot microservices for backend integrations.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="job">
+          <div class="when">Aug 2017 – Sep 2020</div>
+          <div>
+            <h3>Software Engineer</h3>
+            <p class="org">DVT · Johannesburg</p>
+            <ul>
+              <li>Started my career here, building and maintaining Android apps for clients.</li>
+              <li>Set up Kotlin and Gradle build flavours to share one codebase across white-label apps, including the DevConf 2018 app.</li>
+              <li>Added Firebase for real-time backends and analytics.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </details>
     <div class="skills">
       <span class="chip">Kotlin</span><span class="chip">Jetpack Compose</span><span class="chip">Java</span>
       <span class="chip">Coroutines &amp; Flow</span><span class="chip">MVVM · Clean Architecture</span>
