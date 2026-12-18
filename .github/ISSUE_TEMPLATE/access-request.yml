@@ -1,0 +1,47 @@
+name: Request access to a private repository
+description: Ask Velaphi for read access to one of his private projects.
+title: "Access request: "
+labels: ["access-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for your interest. Tell me a little about yourself and why you'd like to see the code.
+        If I approve, I'll add your GitHub account as a collaborator and you'll get an invitation by email.
+
+        **This issue is public.** Don't include phone numbers, private email addresses or anything confidential.
+  - type: dropdown
+    id: repository
+    attributes:
+      label: Repository
+      options:
+        - captital-fleet
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: Your name
+    validations:
+      required: true
+  - type: input
+    id: organisation
+    attributes:
+      label: Company or organisation
+      description: Optional
+  - type: dropdown
+    id: purpose
+    attributes:
+      label: What brings you here?
+      options:
+        - Hiring or recruiting
+        - Potential client or collaboration
+        - Fellow developer, just curious
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: reason
+    attributes:
+      label: Anything else I should know?
+      description: Optional. A role you're hiring for, what you'd like to look at, a LinkedIn profile.

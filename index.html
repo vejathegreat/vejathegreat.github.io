@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Velaphi Mathebula · Senior Android Engineer</title>
+<meta name="description" content="Velaphi Mathebula, senior software engineer in Johannesburg. Secure, high-performance Android apps in Kotlin and Jetpack Compose.">
+<meta property="og:title" content="Velaphi Mathebula · Senior Android Engineer">
+<meta property="og:description" content="Secure, high-performance Android apps in Kotlin and Jetpack Compose.">
+<meta property="og:image" content="https://avatars.githubusercontent.com/u/21308532?v=4">
+<link rel="icon" href="https://avatars.githubusercontent.com/u/21308532?v=4&s=64">
+<style>
+  :root {
+    --bg: #0c0f0d;
+    --surface: #131815;
+    --surface-2: #19201b;
+    --line: #243029;
+    --text: #e9efe9;
+    --muted: #9aa79e;
+    --faint: #6d7a71;
+    --accent: #3ddc84;
+    --accent-ink: #06210f;
+    --lock: #f2b84b;
+    --radius: 14px;
+    --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+  /* nav */
+  nav { position: sticky; top: 0; z-index: 10; background: rgba(12,15,13,.85); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .brand { font-family: var(--mono); font-size: 14px; text-decoration: none; color: var(--muted); }
+  .brand b { color: var(--accent); font-weight: 600; }
+  nav ul { display: flex; gap: 22px; list-style: none; margin: 0; padding: 0; font-size: 14px; }
+  nav ul a { text-decoration: none; color: var(--muted); }
+  nav ul a:hover { color: var(--text); }
+
+  /* hero */
+  .hero { padding: 88px 0 72px; display: grid; grid-template-columns: 1fr auto; gap: 48px; align-items: center; }
+  .eyebrow { font-family: var(--mono); font-size: 13px; color: var(--accent); letter-spacing: .02em; margin: 0 0 14px; }
+  h1 { font-size: clamp(36px, 6vw, 58px); line-height: 1.05; letter-spacing: -.025em; margin: 0 0 18px; font-weight: 700; }
+  .headline { font-size: clamp(19px, 2.4vw, 23px); color: var(--text); margin: 0 0 14px; font-weight: 500; }
+  .lede { color: var(--muted); max-width: 600px; margin: 0 0 30px; font-size: 17px; }
+  .avatar { width: 200px; height: 200px; border-radius: 50%; border: 1px solid var(--line); box-shadow: 0 0 0 8px var(--surface), 0 0 0 9px var(--line); object-fit: cover; }
+  .links { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 10px;
+    text-decoration: none; font-size: 14px; font-weight: 600; border: 1px solid var(--line); background: var(--surface); color: var(--text);
+    transition: border-color .15s, background .15s, transform .15s;
+  }
+  .btn:hover { border-color: var(--faint); transform: translateY(-1px); }
+  .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  .btn.primary:hover { background: #5ce69a; }
+  .btn svg { width: 16px; height: 16px; fill: currentColor; }
+  .meta { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 26px; font-size: 14px; color: var(--faint); }
+
+  /* sections */
+  section { padding: 64px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 13px; font-family: var(--mono); color: var(--accent); font-weight: 500; letter-spacing: .04em; text-transform: uppercase; margin: 0 0 8px; }
+  .h2-sub { font-size: 28px; font-weight: 700; letter-spacing: -.02em; margin: 0 0 32px; }
+
+  /* experience */
+  .xp { display: grid; gap: 4px; }
+  .job { display: grid; grid-template-columns: 180px 1fr; gap: 28px; padding: 22px 0; border-bottom: 1px dashed var(--line); }
+  .job:last-child { border-bottom: 0; }
+  .when { font-family: var(--mono); font-size: 13px; color: var(--faint); padding-top: 3px; }
+  .job h3 { margin: 0; font-size: 18px; }
+  .job .org { color: var(--muted); font-size: 15px; margin: 2px 0 10px; }
+  .job ul { margin: 0; padding-left: 18px; color: var(--muted); }
+  .job li { margin: 4px 0; }
+  .skills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 36px; }
+  .chip { font-family: var(--mono); font-size: 12.5px; padding: 5px 10px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); color: var(--muted); }
+
+  /* projects */
+  .featured {
+    position: relative; border: 1px solid var(--line); border-radius: var(--radius); padding: 32px;
+    background: radial-gradient(120% 140% at 100% 0%, rgba(61,220,132,.10), transparent 55%), var(--surface);
+    margin-bottom: 22px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 32px;
+  }
+  .featured h3 { font-size: 26px; margin: 8px 0 6px; letter-spacing: -.015em; }
+  .featured p { color: var(--muted); margin: 0 0 16px; }
+  .featured ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; align-content: start; }
+  .featured li { font-size: 14.5px; color: var(--muted); padding-left: 22px; position: relative; }
+  .featured li::before { content: ""; position: absolute; left: 4px; top: 9px; width: 7px; height: 7px; border-radius: 2px; background: var(--accent); }
+  .featured li b { color: var(--text); font-weight: 600; }
+  .badges { display: flex; gap: 8px; flex-wrap: wrap; }
+  .badge { font-family: var(--mono); font-size: 12px; padding: 3px 9px; border-radius: 6px; border: 1px solid var(--line); color: var(--muted); }
+  .badge.lock { color: var(--lock); border-color: rgba(242,184,75,.35); background: rgba(242,184,75,.07); }
+  .badge.star { color: var(--accent); border-color: rgba(61,220,132,.35); background: rgba(61,220,132,.07); }
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
+  .note { font-size: 13px; color: var(--faint); margin-top: 12px; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+  .card {
+    display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: var(--radius); padding: 22px;
+    background: var(--surface); text-decoration: none; transition: border-color .15s, transform .15s;
+  }
+  .card:hover { border-color: var(--faint); transform: translateY(-2px); }
+  .card h3 { margin: 0 0 6px; font-size: 17px; display: flex; justify-content: space-between; gap: 12px; }
+  .card h3 .arrow { color: var(--faint); font-weight: 400; transition: color .15s, transform .15s; }
+  .card:hover .arrow { color: var(--accent); transform: translate(2px,-2px); }
+  .card p { margin: 0 0 18px; color: var(--muted); font-size: 14.5px; flex: 1; }
+  .card .foot { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; color: var(--faint); font-family: var(--mono); }
+  .lang { display: inline-flex; align-items: center; gap: 6px; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+  .kt { background: #a97bff; } .java { background: #b07219; }
+
+  /* writing */
+  .posts { display: grid; gap: 12px; }
+  .post { display: grid; grid-template-columns: 120px 1fr auto; gap: 24px; align-items: baseline; padding: 20px 22px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); text-decoration: none; transition: border-color .15s; }
+  .post:hover { border-color: var(--faint); }
+  .post .when { padding: 0; }
+  .post h3 { margin: 0 0 4px; font-size: 17px; }
+  .post p { margin: 0; color: var(--muted); font-size: 14.5px; }
+  .post .arrow { color: var(--faint); }
+
+  /* access */
+  .access { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; counter-reset: step; }
+  .step { padding: 22px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--surface); }
+  .step::before { counter-increment: step; content: "0" counter(step); font-family: var(--mono); color: var(--accent); font-size: 13px; display: block; margin-bottom: 8px; }
+  .step h3 { margin: 0 0 6px; font-size: 16px; }
+  .step p { margin: 0; font-size: 14.5px; color: var(--muted); }
+
+  footer { border-top: 1px solid var(--line); padding: 56px 0 72px; }
+  footer .wrap { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; }
+  footer h2 { margin-bottom: 10px; }
+  footer .big { font-size: 26px; font-weight: 700; letter-spacing: -.02em; margin: 0 0 20px; }
+  footer small { color: var(--faint); font-size: 13px; }
+
+  @media (max-width: 820px) {
+    nav ul { display: none; }
+    .hero { grid-template-columns: 1fr; padding-top: 56px; }
+    .avatar { width: 120px; height: 120px; order: -1; }
+    .featured { grid-template-columns: 1fr; padding: 24px; }
+    .job { grid-template-columns: 1fr; gap: 6px; }
+    .post { grid-template-columns: 1fr; gap: 6px; }
+    .post .arrow { display: none; }
+    .access { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top"><b>~/</b>velaphi</a>
+    <ul>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#writing">Writing</a></li>
+      <li><a href="#access">Private repos</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="top" class="wrap">
+  <header class="hero">
+    <div>
+      <p class="eyebrow">Senior Software Engineer · Johannesburg</p>
+      <h1>Velaphi Mathebula</h1>
+      <p class="headline">I build secure, high-performance Android apps with Kotlin and Jetpack Compose.</p>
+      <p class="lede">I'm consulting through DVT on Standard Bank's Android security team, where I build the security features in their digital banking app. I also run CreativeCast Studios, a small studio that takes products from first prototype to the Play Store and App Store.</p>
+      <div class="links">
+        <a class="btn primary" href="#projects">See my work</a>
+        <a class="btn" href="https://github.com/vejathegreat" target="_blank" rel="noopener">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          GitHub
+        </a>
+        <a class="btn" href="https://www.linkedin.com/in/velaphi-mathebula-82806a65/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M0 1.15C0 .52.52 0 1.17 0h13.66C15.48 0 16 .52 16 1.15v13.7c0 .63-.52 1.15-1.17 1.15H1.17C.52 16 0 15.48 0 14.85V1.15zm4.94 12.24V6.17H2.54v7.22h2.4zM3.74 5.18c.84 0 1.36-.55 1.36-1.25-.02-.71-.52-1.25-1.34-1.25-.82 0-1.36.54-1.36 1.25 0 .7.52 1.25 1.32 1.25h.02zm4.9 8.21V9.36c0-.22.02-.43.08-.59.18-.43.57-.88 1.23-.88.87 0 1.21.66 1.21 1.63v3.87h2.4V9.25c0-2.22-1.18-3.25-2.76-3.25-1.27 0-1.84.7-2.16 1.2v.02h-.02l.02-.02V6.17h-2.4c.03.68 0 7.22 0 7.22h2.4z"/></svg>
+          LinkedIn
+        </a>
+        <a class="btn" href="https://medium.com/@VejaTheGreat" target="_blank" rel="noopener">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.03 8c0 2.52-2.02 4.56-4.52 4.56S0 10.52 0 8s2.02-4.56 4.51-4.56S9.03 5.48 9.03 8zm4.95 0c0 2.37-1.01 4.3-2.26 4.3-1.25 0-2.26-1.93-2.26-4.3s1.01-4.3 2.26-4.3c1.25 0 2.26 1.92 2.26 4.3zM16 8c0 2.12-.36 3.85-.8 3.85-.43 0-.79-1.73-.79-3.85s.36-3.85.8-3.85c.43 0 .79 1.72.79 3.85z"/></svg>
+          Medium
+        </a>
+      </div>
+      <div class="meta">
+        <span>📍 Johannesburg, South Africa</span>
+        <span>🎓 University of South Africa</span>
+      </div>
+    </div>
+    <img class="avatar" src="https://avatars.githubusercontent.com/u/21308532?v=4&s=400" alt="Velaphi Mathebula" width="200" height="200">
+  </header>
+</main>
+
+<section id="experience">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <p class="h2-sub">Where I've been building</p>
+    <div class="xp">
+      <article class="job">
+        <div class="when">Sep 2025 – now</div>
+        <div>
+          <h3>Senior Software Engineer</h3>
+          <p class="org">Standard Bank Group · consulting through DVT · Hybrid</p>
+          <ul>
+            <li>Android engineer on the Security team, building security features for digital banking.</li>
+            <li>Kotlin and Jetpack Compose, with secure coding practices across the app.</li>
+            <li>I work with design, product and backend teams on user experience and scale.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="job">
+        <div class="when">Feb 2021 – now</div>
+        <div>
+          <h3>Founder &amp; Director</h3>
+          <p class="org">CreativeCast Studios · Remote</p>
+          <ul>
+            <li>A consultancy that builds Android and iOS apps for clients, from prototype to production.</li>
+            <li>I help clients with technical strategy: product roadmaps, MVP scope and architecture.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="job">
+        <div class="when">Apr 2022 – May 2026</div>
+        <div>
+          <h3>Software Engineer</h3>
+          <p class="org">Getmyboat · Remote, United States</p>
+          <ul>
+            <li>Led mobile feature releases from start to finish for a global boat-rental marketplace.</li>
+            <li>Led the migration of the legacy Java codebase to Kotlin, which made the app more stable and faster.</li>
+            <li>Ran the Android release cycle, from QA through to Play Store rollout.</li>
+            <li>Set clean-architecture and coding standards through code reviews and documentation.</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+    <div class="skills">
+      <span class="chip">Kotlin</span><span class="chip">Jetpack Compose</span><span class="chip">Java</span>
+      <span class="chip">Coroutines &amp; Flow</span><span class="chip">MVVM · Clean Architecture</span>
+      <span class="chip">Multi-module apps</span><span class="chip">Secure mobile coding</span><span class="chip">Firebase</span>
+      <span class="chip">Compose Multiplatform</span><span class="chip">Spring Boot</span><span class="chip">Play Store releases</span>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <h2>Projects</h2>
+    <p class="h2-sub">Things I've built</p>
+
+    <article class="featured">
+      <div>
+        <div class="badges">
+          <span class="badge star">Featured</span>
+          <span class="badge lock">🔒 Private repo</span>
+          <span class="badge">Kotlin</span>
+        </div>
+        <h3>FleetHub</h3>
+        <p>A fleet management platform for tracking vehicles live and running a fleet: drivers, trips, incidents and reports, with access set by role. It's built for South African operators, with driver licences and permits tracked alongside the vehicles.</p>
+        <div class="actions">
+          <a class="btn primary" href="https://github.com/vejathegreat/vejathegreat.github.io/issues/new?template=access-request.yml&amp;title=Access+request%3A+captital-fleet&amp;repository=captital-fleet" target="_blank" rel="noopener">Request access</a>
+          <a class="btn" href="#access">How access works</a>
+        </div>
+        <p class="note">You'll need a GitHub account. No account? <a href="https://www.linkedin.com/in/velaphi-mathebula-82806a65/" target="_blank" rel="noopener">Message me on LinkedIn</a>.</p>
+      </div>
+      <ul>
+        <li><b>API:</b> Spring Boot in Kotlin, with PostgreSQL and Traccar for GPS tracking</li>
+        <li><b>Web dashboard:</b> Compose Multiplatform, with a live map, charts and reports</li>
+        <li><b>Mobile:</b> FleetHub Driver and Manager apps, sharing the dashboard's code</li>
+        <li><b>Ops:</b> Docker Compose for local work, plus scripts for demo data and simulated vehicles</li>
+      </ul>
+    </article>
+
+    <div class="grid">
+      <a class="card" href="https://github.com/vejathegreat/Journey-Tacker" target="_blank" rel="noopener">
+        <h3>London Bus Journey Tracker <span class="arrow">↗</span></h3>
+        <p>Plan bus journeys across London and track live buses on a route, using the TfL Unified API. Built with Jetpack Compose and Material 3.</p>
+        <div class="foot"><span class="lang"><i class="dot kt"></i>Kotlin</span><span>2026</span></div>
+      </a>
+      <a class="card" href="https://github.com/vejathegreat/SimpleChatApp" target="_blank" rel="noopener">
+        <h3>Simple Chat <span class="arrow">↗</span></h3>
+        <p>A Compose chat demo that uses MVVM with StateFlow for reactive UI, Material 3 styling and simulated replies.</p>
+        <div class="foot"><span class="lang"><i class="dot kt"></i>Kotlin</span><span>2026</span></div>
+      </a>
+      <a class="card" href="https://github.com/vejathegreat/FitnessTracker" target="_blank" rel="noopener">
+        <h3>Fitness Tracker <span class="arrow">↗</span></h3>
+        <p>A fitness app split into feature modules for workouts, summaries, goals and meal plans, with a shared core.</p>
+        <div class="foot"><span class="lang"><i class="dot kt"></i>Kotlin</span><span>2025</span></div>
+      </a>
+      <a class="card" href="https://github.com/vejathegreat/Pokemons" target="_blank" rel="noopener">
+        <h3>Pokédex <span class="arrow">↗</span></h3>
+        <p>A multi-module Pokédex built on the PokeAPI, using Clean Architecture with use cases, repositories and MVVM.</p>
+        <div class="foot"><span class="lang"><i class="dot kt"></i>Kotlin · Java</span><span>2025</span></div>
+      </a>
+      <a class="card" href="https://github.com/vejathegreat/WeatherToday" target="_blank" rel="noopener">
+        <h3>Weather Today <span class="arrow">↗</span></h3>
+        <p>A weather app for your current location, with handling for location permissions and lost connections. Built with Compose and Material 3.</p>
+        <div class="foot"><span class="lang"><i class="dot kt"></i>Kotlin</span><span>2025</span></div>
+      </a>
+      <a class="card" href="https://github.com/vejathegreat/UntamedAfrica" target="_blank" rel="noopener">
+        <h3>Untamed Africa <span class="arrow">↗</span></h3>
+        <p>Find hidden-gem places across Africa. It started as my Nanodegree capstone and is now a website plus Android and iOS apps on one Kotlin Multiplatform codebase.</p>
+        <div class="foot"><span class="lang"><i class="dot kt"></i>Kotlin Multiplatform</span><span>2026</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="writing">
+  <div class="wrap">
+    <h2>Writing</h2>
+    <p class="h2-sub">On Medium</p>
+    <div class="posts">
+      <a class="post" href="https://medium.com/dvt-engineering/effective-code-reviews-c690dc398113" target="_blank" rel="noopener">
+        <span class="when">Feb 2020</span>
+        <div>
+          <h3>Effective Code Reviews</h3>
+          <p>Review the logic, design and fundamentals, not only the style, and treat review as collaboration rather than a contest of egos.</p>
+        </div>
+        <span class="arrow">↗</span>
+      </a>
+      <a class="post" href="https://medium.com/dvt-engineering/the-story-behind-the-devconf-2018-app-bdc64fd621ef" target="_blank" rel="noopener">
+        <span class="when">Apr 2018</span>
+        <div>
+          <h3>The Story Behind the DevConf 2018 App</h3>
+          <p>How a team of DVT graduates built the official DevConf app for Android and iOS, using Kotlin, Architecture Components and Firebase.</p>
+        </div>
+        <span class="arrow">↗</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="access">
+  <div class="wrap">
+    <h2>Private repositories</h2>
+    <p class="h2-sub">How to get access</p>
+    <div class="access">
+      <div class="step">
+        <h3>Send a request</h3>
+        <p>On a 🔒 project, choose <b>Request access</b>. GitHub opens a short form. Tell me who you are and what you'd like to see.</p>
+      </div>
+      <div class="step">
+        <h3>I review it</h3>
+        <p>I get a notification and usually reply within a couple of days. The request is a public GitHub issue, so leave out anything confidential.</p>
+      </div>
+      <div class="step">
+        <h3>Accept the invitation</h3>
+        <p>If I approve, GitHub emails you a collaborator invitation with read access to that repository.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <h2>Get in touch</h2>
+      <p class="big">Hiring, or have a project in mind?</p>
+      <div class="links">
+        <a class="btn primary" href="https://www.linkedin.com/in/velaphi-mathebula-82806a65/" target="_blank" rel="noopener">Message me on LinkedIn</a>
+        <a class="btn" href="https://github.com/vejathegreat" target="_blank" rel="noopener">GitHub</a>      </div>
+    </div>
+    <small>© 2026 Velaphi Mathebula</small>
+  </div>
+</footer>
+
+</body>
+</html>
