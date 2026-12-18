@@ -8,12 +8,30 @@ It's a single static page (`index.html`) with no build step.
 
 The **Request access** buttons open the issue form in `.github/ISSUE_TEMPLATE/access-request.yml`.
 
-To approve a request:
+Private repositories offered here live in the `creativecast-studios` organisation, so approved people get **read-only** access as outside collaborators. They can view and clone the code, but they can't push, open branches or change settings.
+
+To approve a request, give read access:
 
 ```bash
-gh api -X PUT repos/vejathegreat/<repo>/collaborators/<their-username> -f permission=pull
+gh api -X PUT repos/creativecast-studios/<repo>/collaborators/<their-username> -f permission=pull
 ```
 
-Then close the issue with a short note.
+Then close the issue with a short note. To remove someone's access:
 
-To offer another private repository, add its name to the `repository` dropdown in the form. Then add a card to `index.html` with a link ending in `&repository=<repo-name>`.
+```bash
+gh api -X DELETE repos/creativecast-studios/<repo>/collaborators/<their-username>
+```
+
+To see who has access:
+
+```bash
+gh api repos/creativecast-studios/<repo>/collaborators --jq '.[] | [.login, .role_name] | @tsv'
+```
+
+Only offer repositories owned by the organisation. On a repository owned by a personal account, GitHub ignores `permission=pull` and every collaborator gets write access.
+
+To offer another private repository:
+
+1. Transfer it to `creativecast-studios`.
+2. Add its name to the `repository` dropdown in the form.
+3. Add a card to `index.html` with a link ending in `&repository=<repo-name>`.

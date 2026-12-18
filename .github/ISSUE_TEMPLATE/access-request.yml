@@ -7,7 +7,7 @@ body:
     attributes:
       value: |
         Thanks for your interest. Tell me a little about yourself and why you'd like to see the code.
-        If I approve, I'll add your GitHub account as a collaborator and you'll get an invitation by email.
+        If I approve, your GitHub account gets read-only access and you'll get an invitation by email.
 
         **This issue is public.** Don't include phone numbers, private email addresses or anything confidential.
   - type: dropdown
