@@ -1,5 +1,5 @@
 name: Request access to a private repository
-description: Ask Velaphi for read access to one of his private projects.
+description: Ask for read-only access to one of my private projects.
 title: "Access request: "
 labels: ["access-request"]
 body:
