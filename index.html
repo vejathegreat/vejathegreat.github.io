@@ -157,7 +157,45 @@
   footer .big { font-size: 26px; font-weight: 700; letter-spacing: -.02em; margin: 0 0 20px; }
   footer small { color: var(--faint); font-size: 13px; }
 
+  /* FleetHub gallery */
+  .gallery { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); padding: 28px; margin-bottom: 22px; }
+  .gallery-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 14px; flex-wrap: wrap; }
+  .gallery-head h3 { margin: 0; font-size: 13px; font-family: var(--mono); font-weight: 500; color: var(--accent); text-transform: uppercase; letter-spacing: .04em; }
+  .gallery-head p { margin: 0; font-size: 13px; color: var(--faint); }
+  .phones-head { margin-top: 36px; }
+  .browser { margin: 0; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: #0f1311; box-shadow: 0 20px 50px -20px rgba(0,0,0,.6); }
+  .browser-bar { display: flex; align-items: center; gap: 7px; padding: 10px 14px; background: var(--surface-2); border-bottom: 1px solid var(--line); }
+  .browser-bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--line); }
+  .browser-bar span { margin-left: 10px; font-family: var(--mono); font-size: 12px; color: var(--faint); }
+  .browser-bar b { color: var(--muted); font-weight: 500; }
+  .browser-shot, .phone button { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+  .browser-shot img { display: block; width: 100%; height: auto; transition: opacity .2s; }
+  .browser-shot img.fading { opacity: .3; }
+  .thumbs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 12px; }
+  .thumbs button { padding: 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--surface-2); cursor: pointer; color: var(--muted); text-align: left; transition: border-color .15s; }
+  .thumbs button:hover { border-color: var(--faint); }
+  .thumbs button[aria-selected="true"] { border-color: var(--accent); color: var(--text); }
+  .thumbs img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; opacity: .75; }
+  .thumbs button[aria-selected="true"] img { opacity: 1; }
+  .thumbs span { display: block; padding: 6px 9px; font-size: 12.5px; font-weight: 600; }
+  .app-label { margin: 22px 0 14px; font-size: 15px; font-weight: 600; text-align: center; }
+  .app-label span { font-weight: 400; color: var(--faint); font-size: 13.5px; margin-left: 6px; }
+  .phones-head + .app-label { margin-top: 0; }
+  .phones { display: flex; gap: 28px; justify-content: center; flex-wrap: wrap; }
+  .phone { margin: 0; width: 210px; text-align: center; }
+  .phone button { border-radius: 28px; overflow: hidden; border: 6px solid #2a332d; background: #000; box-shadow: 0 20px 40px -18px rgba(0,0,0,.7); }
+  .phone img { display: block; width: 100%; height: auto; }
+  .phone figcaption { margin-top: 10px; font-size: 13px; color: var(--muted); }
+  #lightbox { padding: 0; border: 0; background: transparent; max-width: 94vw; max-height: 92vh; }
+  #lightbox::backdrop { background: rgba(5,8,6,.88); }
+  #lightbox img { display: block; max-width: 94vw; max-height: 92vh; border-radius: 10px; }
+  .lb-close { position: fixed; top: 18px; right: 22px; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--text); font-size: 16px; cursor: pointer; }
+
   @media (max-width: 820px) {
+    .gallery { padding: 16px; }
+    .thumbs { grid-template-columns: repeat(5, 120px); overflow-x: auto; padding-bottom: 4px; }
+    .phones { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; gap: 16px; padding-bottom: 6px; }
+    .phone { flex: 0 0 170px; width: 170px; }
     nav ul { display: none; }
     .hero { grid-template-columns: 1fr; padding-top: 56px; }
     .avatar { width: 120px; height: 120px; order: -1; }
@@ -419,6 +457,48 @@
       </ul>
     </article>
 
+    <div class="gallery" aria-label="FleetHub screenshots">
+      <div class="gallery-head">
+        <h3>Web dashboard</h3>
+        <p>Screenshots with fictional demo data</p>
+      </div>
+      <figure class="browser">
+        <div class="browser-bar"><i></i><i></i><i></i><span>FleetHub · <b id="shot-title">Overview</b></span></div>
+        <button class="browser-shot" type="button" data-zoom aria-label="Enlarge screenshot">
+          <img id="shot" src="assets/fleethub/dashboard-overview.jpg" alt="FleetHub dashboard overview: fleet totals, live status and a map of vehicles in South Africa" width="1179" height="737">
+        </button>
+      </figure>
+      <div class="thumbs" role="tablist">
+        <button type="button" role="tab" aria-selected="true" data-src="assets/fleethub/dashboard-overview.jpg" data-title="Overview" data-alt="FleetHub dashboard overview: fleet totals, live status and a map of vehicles in South Africa"><img src="assets/fleethub/dashboard-overview.jpg" alt="" loading="lazy"><span>Overview</span></button>
+        <button type="button" role="tab" aria-selected="false" data-src="assets/fleethub/dashboard-livemap.jpg" data-title="Live map" data-alt="Live map of moving, parked and stale vehicles around Gauteng"><img src="assets/fleethub/dashboard-livemap.jpg" alt="" loading="lazy"><span>Live map</span></button>
+        <button type="button" role="tab" aria-selected="false" data-src="assets/fleethub/dashboard-vehicles.jpg" data-title="Vehicles" data-alt="Vehicles list with drivers, odometer readings, status and live location"><img src="assets/fleethub/dashboard-vehicles.jpg" alt="" loading="lazy"><span>Vehicles</span></button>
+        <button type="button" role="tab" aria-selected="false" data-src="assets/fleethub/dashboard-drivers.jpg" data-title="Drivers" data-alt="Drivers list with licence and permit expiry dates and online status"><img src="assets/fleethub/dashboard-drivers.jpg" alt="" loading="lazy"><span>Drivers</span></button>
+        <button type="button" role="tab" aria-selected="false" data-src="assets/fleethub/dashboard-reports.jpg" data-title="Reports" data-alt="Reports page with trips per day and trip totals for the month"><img src="assets/fleethub/dashboard-reports.jpg" alt="" loading="lazy"><span>Reports</span></button>
+      </div>
+
+      <div class="gallery-head phones-head">
+        <h3>Mobile apps</h3>
+        <p>Android, built with Compose Multiplatform</p>
+      </div>
+      <p class="app-label">FleetHub Manager <span>for fleet managers and dispatchers</span></p>
+      <div class="phones">
+        <figure class="phone"><button type="button" data-zoom aria-label="Enlarge screenshot"><img src="assets/fleethub/manager-overview.jpg" alt="Manager app overview with items that need attention" loading="lazy" width="446" height="1000"></button><figcaption>Overview</figcaption></figure>
+        <figure class="phone"><button type="button" data-zoom aria-label="Enlarge screenshot"><img src="assets/fleethub/manager-live.jpg" alt="Manager app live list of moving vehicles" loading="lazy" width="446" height="1000"></button><figcaption>Live vehicles</figcaption></figure>
+        <figure class="phone"><button type="button" data-zoom aria-label="Enlarge screenshot"><img src="assets/fleethub/manager-alerts.jpg" alt="Manager app alerts for reported incidents" loading="lazy" width="446" height="1000"></button><figcaption>Alerts</figcaption></figure>
+      </div>
+      <p class="app-label">FleetHub Driver <span>for drivers on the road</span></p>
+      <div class="phones">
+        <figure class="phone"><button type="button" data-zoom aria-label="Enlarge screenshot"><img src="assets/fleethub/driver-today.jpg" alt="Driver app today screen with availability switch and fleet manager contact" loading="lazy" width="446" height="1000"></button><figcaption>Today</figcaption></figure>
+        <figure class="phone"><button type="button" data-zoom aria-label="Enlarge screenshot"><img src="assets/fleethub/driver-trips.jpg" alt="Driver app list of completed delivery trips" loading="lazy" width="446" height="1000"></button><figcaption>My trips</figcaption></figure>
+        <figure class="phone"><button type="button" data-zoom aria-label="Enlarge screenshot"><img src="assets/fleethub/driver-report.jpg" alt="Driver app form for reporting an incident with type, severity and photos" loading="lazy" width="446" height="1000"></button><figcaption>Report an incident</figcaption></figure>
+      </div>
+    </div>
+
+    <dialog id="lightbox" aria-label="Screenshot">
+      <button type="button" class="lb-close" aria-label="Close">✕</button>
+      <img alt="">
+    </dialog>
+
     <div class="grid">
       <a class="card" href="https://github.com/vejathegreat/Journey-Tacker" target="_blank" rel="noopener">
         <h3>London Bus Journey Tracker <span class="arrow">↗</span></h3>
@@ -513,5 +593,28 @@
   </div>
 </footer>
 
+<script>
+  (() => {
+    const shot = document.getElementById('shot');
+    const title = document.getElementById('shot-title');
+    const tabs = document.querySelectorAll('.thumbs button');
+    tabs.forEach(tab => tab.addEventListener('click', () => {
+      tabs.forEach(t => t.setAttribute('aria-selected', String(t === tab)));
+      shot.classList.add('fading');
+      const next = new Image();
+      next.onload = () => { shot.src = tab.dataset.src; shot.alt = tab.dataset.alt; title.textContent = tab.dataset.title; shot.classList.remove('fading'); };
+      next.src = tab.dataset.src;
+    }));
+
+    const box = document.getElementById('lightbox');
+    const boxImg = box.querySelector('img');
+    document.querySelectorAll('[data-zoom]').forEach(btn => btn.addEventListener('click', () => {
+      const img = btn.querySelector('img');
+      boxImg.src = img.src; boxImg.alt = img.alt;
+      box.showModal();
+    }));
+    box.addEventListener('click', () => box.close());
+  })();
+</script>
 </body>
 </html>
