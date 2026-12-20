@@ -98,7 +98,11 @@
   .extras ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
   .extras li b { display: block; font-size: 15px; font-weight: 600; }
   .extras li span { font-size: 13.5px; color: var(--muted); }
-  .skills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 36px; }
+  .skills { margin-top: 40px; display: grid; gap: 14px; }
+  .skills-title { margin: 0 0 4px; font-size: 17px; }
+  .skill-row { display: grid; grid-template-columns: 200px 1fr; gap: 16px; align-items: start; padding-top: 14px; border-top: 1px solid var(--line); }
+  .skill-label { font-family: var(--mono); font-size: 12.5px; color: var(--accent); padding-top: 6px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
   .chip { font-family: var(--mono); font-size: 12.5px; padding: 5px 10px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); color: var(--muted); }
 
   /* projects */
@@ -193,6 +197,8 @@
   .lb-close { position: fixed; top: 18px; right: 22px; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--text); font-size: 16px; cursor: pointer; }
 
   @media (max-width: 820px) {
+    .skill-row { grid-template-columns: 1fr; gap: 8px; }
+    .skill-label { padding-top: 0; }
     .gallery { padding: 16px; }
     .thumbs { grid-template-columns: repeat(5, 120px); overflow-x: auto; padding-bottom: 4px; }
     .phones { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; gap: 16px; padding-bottom: 6px; }
@@ -401,12 +407,16 @@
       </div>
     </details>
     <div class="skills">
-      <span class="chip">Kotlin</span><span class="chip">Java</span><span class="chip">Jetpack Compose</span>
-      <span class="chip">Android SDK</span><span class="chip">Kotlin Multiplatform</span><span class="chip">Firebase</span>
-      <span class="chip">Spring Boot</span><span class="chip">REST APIs</span><span class="chip">AWS</span>
-      <span class="chip">MVVM · MVI · Clean Architecture</span><span class="chip">Secure mobile coding</span>
-      <span class="chip">CI/CD · Bitrise · GitHub Actions</span><span class="chip">Docker</span>
-      <span class="chip">Claude · Kiro · Cursor</span>
+      <h3 class="skills-title">Tech I work with</h3>
+      <div class="skill-row"><span class="skill-label">Android</span><div class="chips"><span class="chip">Kotlin</span><span class="chip">Java</span><span class="chip">Android SDK</span><span class="chip">Jetpack Compose</span><span class="chip">Material 3</span><span class="chip">Hilt</span><span class="chip">Room</span><span class="chip">DataStore</span><span class="chip">WorkManager</span><span class="chip">Navigation</span><span class="chip">Coroutines &amp; Flow</span><span class="chip">Retrofit · OkHttp</span><span class="chip">Google Maps</span><span class="chip">R8</span><span class="chip">Flutter</span></div></div>
+      <div class="skill-row"><span class="skill-label">Multiplatform</span><div class="chips"><span class="chip">Kotlin Multiplatform (KMM)</span><span class="chip">Compose Multiplatform</span><span class="chip">Android · iOS · Web</span><span class="chip">Ktor client</span><span class="chip">kotlinx.serialization</span><span class="chip">Coil</span></div></div>
+      <div class="skill-row"><span class="skill-label">Backend &amp; microservices</span><div class="chips"><span class="chip">Spring Boot</span><span class="chip">Kotlin &amp; Java microservices</span><span class="chip">Ktor server</span><span class="chip">REST APIs</span><span class="chip">OpenAPI</span><span class="chip">Spring Security · OAuth</span><span class="chip">PostgreSQL</span><span class="chip">Flyway</span><span class="chip">Django</span></div></div>
+      <div class="skill-row"><span class="skill-label">Cloud &amp; Firebase</span><div class="chips"><span class="chip">Firebase Auth</span><span class="chip">Firestore</span><span class="chip">Crashlytics</span><span class="chip">Firebase Admin</span><span class="chip">AWS</span><span class="chip">Docker</span><span class="chip">Render</span></div></div>
+      <div class="skill-row"><span class="skill-label">Testing &amp; quality</span><div class="chips"><span class="chip">JUnit</span><span class="chip">MockK</span><span class="chip">Turbine</span><span class="chip">Espresso</span><span class="chip">Compose UI tests</span><span class="chip">Ktor test host</span><span class="chip">Testcontainers</span><span class="chip">Unit &amp; integration testing</span></div></div>
+      <div class="skill-row"><span class="skill-label">Architecture &amp; security</span><div class="chips"><span class="chip">MVVM</span><span class="chip">MVI</span><span class="chip">MVP</span><span class="chip">Clean Architecture</span><span class="chip">SOLID</span><span class="chip">Multi-module Gradle</span><span class="chip">Secure mobile coding</span><span class="chip">Encryption</span></div></div>
+      <div class="skill-row"><span class="skill-label">DevOps &amp; tools</span><div class="chips"><span class="chip">Git</span><span class="chip">GitHub Actions</span><span class="chip">Bitrise</span><span class="chip">Jenkins</span><span class="chip">Android Studio</span><span class="chip">Jira</span><span class="chip">Confluence</span></div></div>
+      <div class="skill-row"><span class="skill-label">AI-assisted development</span><div class="chips"><span class="chip">Claude</span><span class="chip">Claude Code</span><span class="chip">Kiro</span><span class="chip">Cursor</span><span class="chip">GitHub Copilot</span><span class="chip">Gemini</span><span class="chip">ChatGPT</span></div></div>
+      <div class="skill-row"><span class="skill-label">Design &amp; ways of working</span><div class="chips"><span class="chip">Figma</span><span class="chip">Agile · Scrum</span><span class="chip">Mentoring</span><span class="chip">Code reviews</span></div></div>
     </div>
     <div class="extras">
       <div>
