@@ -382,6 +382,43 @@
     </div>
     </div>
 
+    <article class="featured" id="untamed-africa">
+      <div>
+        <div class="badges">
+          <span class="badge star">Featured</span>
+          <span class="badge">Private code</span>
+          <span class="badge">Kotlin</span>
+        </div>
+        <h3>Untamed Africa</h3>
+        <p>A guide to South Africa's hidden gems: wildlife, parks, museums and trails, with a home for the small local businesses that big tourism overlooks. It shows what's near you, and your location stays on your phone. It grew out of my 2019 Nanodegree capstone and is now being rebuilt for Android, iPhone and the web.</p>
+        <div class="actions">
+          <a class="btn primary" href="mailto:velly.mathebula28@gmail.com?subject=Untamed%20Africa%20demo%20request&amp;body=Hi%20Velaphi%2C%0A%0AI%27d%20like%20a%20demo%20of%20Untamed%20Africa.%0A%0AName%3A%0AOrganisation%20(if%20any)%3A%0AWhat%20I%27d%20like%20to%20see%3A%0ADays%20and%20times%20that%20suit%20me%3A%0A%0AThanks">Request a demo</a>
+          <a class="btn" href="#untamed-screens">See screenshots</a>
+        </div>
+        <p class="note">Opens an email to me with a short template. Prefer LinkedIn? <a href="https://www.linkedin.com/in/velaphi-mathebula-82806a65/" target="_blank" rel="noopener">Message me there</a>.</p>
+      </div>
+      <ul>
+        <li><b>Apps:</b> Android and iPhone from one Compose Multiplatform codebase, in development</li>
+        <li><b>Website and API:</b> Ktor on Cloud Run, sharing its rules and data types with the apps</li>
+        <li><b>Data:</b> more than 3,500 places from OpenStreetMap, plus a wildlife guide with credited photos</li>
+        <li><b>Team tools:</b> an admin area on Firebase for reviewing businesses, animals and trails</li>
+      </ul>
+    </article>
+
+    <div class="gallery" id="untamed-screens" aria-label="Untamed Africa screenshots">
+      <div class="gallery-head">
+        <h3>Untamed Africa on Android</h3>
+        <p>In development</p>
+      </div>
+      <div class="phones">
+        <figure class="phone"><button type="button" data-zoom aria-label="Enlarge screenshot"><img src="assets/untamed/discover.jpg" alt="Discover screen with giraffes, buttons to use your location or choose a province, and animals you may see" loading="lazy" width="446" height="1000"></button><figcaption>Discover</figcaption></figure>
+        <figure class="phone"><button type="button" data-zoom aria-label="Enlarge screenshot"><img src="assets/untamed/map.jpg" alt="Map of South Africa covered in dots for parks, museums, trails and other places" loading="lazy" width="446" height="1000"></button><figcaption>Places on the map</figcaption></figure>
+        <figure class="phone"><button type="button" data-zoom aria-label="Enlarge screenshot"><img src="assets/untamed/place.jpg" alt="Table Mountain page with a photo, a short description and a map" loading="lazy" width="446" height="1000"></button><figcaption>Place page</figcaption></figure>
+        <figure class="phone"><button type="button" data-zoom aria-label="Enlarge screenshot"><img src="assets/untamed/lion.jpg" alt="Lion page with a photo, its credit and licence, and facts about lions" loading="lazy" width="446" height="1000"></button><figcaption>Animal guide</figcaption></figure>
+      </div>
+      <p class="shot-credit">Photos, cropped: <a href="https://commons.wikimedia.org/wiki/File:Giraffe_Ithala_KZN_South_Africa_Luca_Galuzzi_2004.JPG" target="_blank" rel="noopener">giraffes</a> by Luca Galuzzi, www.galuzzi.it (<a href="https://creativecommons.org/licenses/by-sa/2.5/" target="_blank" rel="noopener">CC BY-SA 2.5</a>); <a href="https://commons.wikimedia.org/wiki/File:002_The_lion_king_Snyggve_in_the_Serengeti_National_Park_Photo_by_Giles_Laurent.jpg" target="_blank" rel="noopener">lion</a> © Giles Laurent, gileslaurent.com, and <a href="https://commons.wikimedia.org/wiki/File:Leopard_(Panthera_pardus_pardus)_Kruger.jpg" target="_blank" rel="noopener">leopard</a> by Charles J. Sharp (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>); <a href="https://commons.wikimedia.org/wiki/File:Table_Mountain_DanieVDM.jpg" target="_blank" rel="noopener">Table Mountain</a> by Danie van der Merwe (<a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>). Maps: OpenFreeMap © OpenMapTiles, data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>.</p>
+    </div>
+
     <dialog id="lightbox" aria-label="Screenshot">
       <button type="button" class="lb-close" aria-label="Close">✕</button>
       <img alt="">
@@ -418,11 +455,6 @@
         <p>A Compose chat demo that uses MVVM with StateFlow for reactive UI, Material 3 styling and simulated replies.</p>
         <div class="foot"><span class="lang"><i class="dot kt"></i>Kotlin</span><span>2025</span></div>
       </a>
-      <a class="card" href="https://github.com/vejathegreat/UntamedAfrica" target="_blank" rel="noopener">
-        <h3>Untamed Africa <span class="arrow">↗</span></h3>
-        <p>An Android guide to African wildlife, with animal facts, photos and videos, safaris, and conservation groups to support. My Nanodegree capstone, built with Firebase, Room and Dagger.</p>
-        <div class="foot"><span class="lang"><i class="dot kt"></i>Java · Kotlin</span><span>2019</span></div>
-      </a>
     </div>
     <div class="more-shots" id="app-screens">
       <p class="app-label">Just Poetry <span>classic poems, made for reading</span></p>
@@ -443,13 +475,6 @@
         <figure class="phone"><button type="button" data-zoom aria-label="Enlarge screenshot"><img src="assets/journey/results.jpg" alt="Bus journey options from Oxford Circus to London Bridge Station" loading="lazy" width="444" height="1000"></button><figcaption>Journey options</figcaption></figure>
         <figure class="phone"><button type="button" data-zoom aria-label="Enlarge screenshot"><img src="assets/journey/live.jpg" alt="Live map of route 133 buses around Brixton with arrival times" loading="lazy" width="444" height="1000"></button><figcaption>Live buses</figcaption></figure>
       </div>
-      <p class="app-label">Untamed Africa <span>the new version, in development with Kotlin Multiplatform</span></p>
-      <div class="phones">
-        <figure class="phone"><button type="button" data-zoom aria-label="Enlarge screenshot"><img src="assets/untamed/guide.jpg" alt="Animal guide listing the lion and leopard with photos and conservation status" loading="lazy" width="445" height="1000"></button><figcaption>Animal guide</figcaption></figure>
-        <figure class="phone"><button type="button" data-zoom aria-label="Enlarge screenshot"><img src="assets/untamed/lion.jpg" alt="Lion page with a photo, its credit and licence, and facts about lions" loading="lazy" width="445" height="1000"></button><figcaption>Animal page</figcaption></figure>
-        <figure class="phone"><button type="button" data-zoom aria-label="Enlarge screenshot"><img src="assets/untamed/elephant.jpg" alt="African elephant page showing the second of three photos, a mother and calf" loading="lazy" width="445" height="1000"></button><figcaption>Swipe through photos</figcaption></figure>
-      </div>
-      <p class="shot-credit">Animal photos: © <a href="https://commons.wikimedia.org/wiki/File:002_The_lion_king_Snyggve_in_the_Serengeti_National_Park_Photo_by_Giles_Laurent.jpg" target="_blank" rel="noopener">Giles Laurent, gileslaurent.com</a> (lion, <a href="https://commons.wikimedia.org/wiki/File:178_Male_African_bush_elephant_in_Etosha_National_Park_Photo_by_Giles_Laurent.jpg" target="_blank" rel="noopener">elephant in the guide</a>) and Charles J. Sharp (<a href="https://commons.wikimedia.org/wiki/File:Leopard_(Panthera_pardus_pardus)_Kruger.jpg" target="_blank" rel="noopener">leopard</a>, <a href="https://commons.wikimedia.org/wiki/File:African_bush_elephants_(Loxodonta_africana)_female_with_six-week-old_baby.jpg" target="_blank" rel="noopener">elephant with calf</a>), <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, cropped.</p>
     </div>
   </div>
 </section>
