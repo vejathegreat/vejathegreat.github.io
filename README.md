@@ -2,7 +2,7 @@
 
 Personal portfolio of Velaphi Mathebula, served by GitHub Pages at https://vejathegreat.github.io.
 
-It's a single static page (`index.html`) with no build step. The FleetHub screenshots are in `assets/fleethub/`.
+It's a single static page (`index.html`) with no build step. The screenshots are in `assets/`, one folder per project, and open from each project's **Screenshots** button. `assets/share.jpg` is the picture shown when the page is shared. Space Grotesk, Inter and JetBrains Mono load from Google Fonts.
 
 ## Demo requests
 
